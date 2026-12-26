@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>오늘의 감사일기</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Nanum+Pen+Script&display=swap">
+<style>
+:root{color-scheme:light;--navy:#1B3A5C;--gold:#D4A94A;--ivory:#FAF7F2;--brown:#7a5710}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ivory);color:#22303f;font:16px/1.6 "Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:560px;margin:auto;padding:calc(28px + env(safe-area-inset-top)) 20px 60px}
+h1,h2,p{margin:0}h1{font-size:28px;font-weight:900;color:var(--navy);line-height:1.3}h2{font-size:18px;color:var(--navy);margin-top:34px}
+.date{font-size:14px;font-weight:700;color:var(--brown)}
+button,textarea,input{font:inherit}:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.dream{margin-top:20px;background:var(--navy);border-radius:18px;padding:14px 18px 8px}
+.dream label{font-size:14px;font-weight:700;color:#f0cd7c}
+.dream textarea{display:block;width:100%;border:0;background:none;color:#fff;resize:none;font:26px/1.35 "Nanum Pen Script",cursive;padding:4px 0;border-bottom:1px dashed rgba(240,205,124,.5)}
+.dream textarea::placeholder{color:#b9c8d6}
+.dream p{font-size:13px;color:#cfdae5;margin:6px 0}
+.row{display:flex;align-items:center;gap:10px;margin-top:10px}.row i{font:400 30px/1 "Nanum Pen Script",cursive;color:var(--brown);width:18px;text-align:center;flex:none}
+.row input{width:100%;min-height:54px;padding:0 16px;border:1.5px solid #cfc6b5;border-radius:14px;background:#fff;font-size:17px}
+#save{width:100%;min-height:56px;margin-top:18px;border:0;border-radius:16px;background:var(--gold);color:#14283f;font-weight:900;font-size:18px;cursor:pointer}
+#msg{font-size:14px;color:#55616d;text-align:center;margin-top:10px}
+#list{display:grid;gap:12px;margin-top:12px}
+.n{background:#fff;border-radius:16px;padding:14px 16px 4px;box-shadow:0 4px 16px rgba(27,58,92,.09)}
+.n b{font-size:14px;color:var(--brown)}.n p{font:23px/1.35 "Nanum Pen Script",cursive;color:var(--navy);margin-top:4px}
+.n div{display:flex;justify-content:flex-end;gap:6px}.n button{min-height:44px;padding:0 10px;border:0;background:none;color:#55616d;font-size:14px;cursor:pointer}.n .s{color:var(--navy);font-weight:700}
+</style></head><body><main>
+<p class="date" id="today"></p><h1>오늘의 감사일기</h1>
+<div class="dream"><label for="dream">지금 품고 있는 꿈</label><textarea id="dream" rows="2" maxlength="80" placeholder="이미 이룬 것처럼 적어 보세요"></textarea><p>언제든 고쳐 쓸 수 있어요. 적으면 바로 저장돼요.</p></div>
+<h2>오늘 감사한 세 가지</h2>
+<div class="row"><i>1</i><input class="ti" aria-label="첫 번째 감사" placeholder="예) 따뜻한 커피 한 잔" maxlength="60"></div>
+<div class="row"><i>2</i><input class="ti" aria-label="두 번째 감사" placeholder="예) 먼저 안부 물어준 친구" maxlength="60"></div>
+<div class="row"><i>3</i><input class="ti" aria-label="세 번째 감사" placeholder="예) 오늘도 잘 버틴 나" maxlength="60"></div>
+<button id="save">오늘의 감사 남기기</button><p id="msg" aria-live="polite">적은 글은 지금 쓰는 휴대폰에만 저장돼요.</p>
+<h2 id="cnt"></h2><div id="list"></div>
+</main><script>
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),n=()=>{const d=new Date();return`${d.getFullYear()}. ${d.getMonth()+1}. ${d.getDate()}.`};
+let T=[];try{T=JSON.parse(localStorage.getItem("dream-thanks"))||[];$("dream").value=localStorage.getItem("dream-now")||""}catch(e){}
+const put=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}},keep=()=>put("dream-thanks",JSON.stringify(T)),msg=m=>$("msg").textContent=m;
+const draw=()=>{const k=new Set(T.map(x=>x.d)).size;$("cnt").textContent=k?`감사를 남긴 날 ${k}일`:"";$("list").innerHTML=T.map((x,i)=>`<div class="n"><b>${esc(x.d)}</b>${x.t.map(t=>`<p>${esc(t)}</p>`).join("")}<div><button class="s" data-s="${i}">나누기</button><button data-x="${i}">지우기</button></div></div>`).join("")};
+$("today").textContent=n();draw();
+$("dream").oninput=e=>{if(!put("dream-now",e.target.value))msg("저장이 막힌 화면이에요. 사파리나 크롬에서 열어 주세요.")};
+$("save").onclick=()=>{const f=[...document.querySelectorAll(".ti")],t=f.map(x=>x.value.trim()).filter(Boolean);if(!t.length){msg("한 가지만 적어도 괜찮아요.");f[0].focus();return}
+T.unshift({d:n(),t});f.forEach(x=>x.value="");draw();msg(keep()?"오늘의 감사를 남겼어요.":"저장이 막힌 화면이에요. 사파리나 크롬에서 열어 주세요.")};
+$("list").onclick=async e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.x){if(confirm("이 기록을 지울까요?")){T.splice(+b.dataset.x,1);keep();draw()}return}
+const x=T[+b.dataset.s],t=`${x.d} 오늘의 감사\n`+x.t.map((v,i)=>`${i+1}. ${v}`).join("\n");
+if(navigator.share){try{await navigator.share({text:t});return}catch(e){if(e.name==="AbortError")return}}
+try{await navigator.clipboard.writeText(t);msg("복사했어요. 단톡방에 붙여 넣어 주세요.")}catch(e){msg("나누기가 막힌 화면이에요. 캡처해서 나눠 주세요.")}};
+</script></body></html>
