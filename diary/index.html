@@ -11,37 +11,107 @@ h1,h2,p{margin:0}h1{font-size:28px;font-weight:900;color:var(--navy);line-height
 .date{font-size:14px;font-weight:700;color:var(--brown)}
 button,textarea,input{font:inherit}:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .dream{margin-top:20px;background:var(--navy);border-radius:18px;padding:14px 18px 8px}
+.dream{position:relative;overflow:hidden;isolation:isolate}.dream video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.dream::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(16,38,62,.62)}
 .dream label{font-size:14px;font-weight:700;color:#f0cd7c}
 .dream textarea{display:block;width:100%;border:0;background:none;color:#fff;resize:none;font:26px/1.35 "Nanum Pen Script",cursive;padding:4px 0;border-bottom:1px dashed rgba(240,205,124,.5)}
 .dream textarea::placeholder{color:#b9c8d6}
-.dream p{font-size:13px;color:#cfdae5;margin:6px 0}
+.dream p{font-size:13px;color:#eef4f9;margin:6px 0}
+.db{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 4px}
+.db button{min-height:48px;border-radius:14px;font-weight:700;font-size:16px;cursor:pointer;border:1.5px solid #f0cd7c;background:none;color:#f0cd7c}.db #ds{background:#f0cd7c;color:#14283f}
+.dream #dm{text-align:center;min-height:21px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#re{flex:none;width:46px;height:46px;padding:0;display:grid;place-items:center;border-radius:50%;border:1.5px solid var(--navy);background:#fff;cursor:pointer}
+#re svg{width:21px;height:21px;fill:none;stroke:var(--navy);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .row{display:flex;align-items:center;gap:10px;margin-top:10px}.row i{font:400 30px/1 "Nanum Pen Script",cursive;color:var(--brown);width:18px;text-align:center;flex:none}
 .row input{width:100%;min-height:54px;padding:0 16px;border:1.5px solid #cfc6b5;border-radius:14px;background:#fff;font-size:17px}
 #save{width:100%;min-height:56px;margin-top:18px;border:0;border-radius:16px;background:var(--gold);color:#14283f;font-weight:900;font-size:18px;cursor:pointer}
 #msg{font-size:14px;color:#55616d;text-align:center;margin-top:10px}
-#list{display:grid;gap:12px;margin-top:12px}
-.n{background:#fff;border-radius:16px;padding:14px 16px 4px;box-shadow:0 4px 16px rgba(27,58,92,.09)}
-.n b{font-size:14px;color:var(--brown)}.n p{font:23px/1.35 "Nanum Pen Script",cursive;color:var(--navy);margin-top:4px}
-.n div{display:flex;justify-content:flex-end;gap:6px}.n button{min-height:44px;padding:0 10px;border:0;background:none;color:#55616d;font-size:14px;cursor:pointer}.n .s{color:var(--navy);font-weight:700}
+.tree{margin-top:30px;background:linear-gradient(#dcecf5,#fdf3df 78%);border-radius:22px;overflow:hidden;text-align:center;padding-top:16px}
+.tree b{display:block;font-size:18px;color:var(--navy)}.tree span{font-size:14px;color:#4d5a66}
+.tree svg{display:block;width:100%;height:auto}
+.new{animation:pop .9s cubic-bezier(.2,1.6,.4,1) both;transform-box:fill-box;transform-origin:center}
+@keyframes pop{from{transform:scale(0)}}
+.hd{display:flex;justify-content:space-between;align-items:baseline}#pos{font-size:14px;color:#55616d}
+#list{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;margin:12px -20px 0;padding:4px 20px 14px;scrollbar-width:none}
+#list::-webkit-scrollbar{display:none}
+.n{flex:0 0 78%;max-width:320px;scroll-snap-align:center}
+.n canvas{display:block;width:100%;aspect-ratio:9/16;border-radius:20px;background:#dfe7ee;box-shadow:0 6px 20px rgba(27,58,92,.16)}
+.n div{display:flex;justify-content:center;gap:4px;margin-top:6px}.n button{min-height:44px;padding:0 12px;border:0;background:none;color:#55616d;font-size:14px;cursor:pointer}.n .s{color:var(--navy);font-weight:700}
+@media(prefers-reduced-motion:reduce){.new{animation:none}}
 </style></head><body><main>
-<p class="date" id="today"></p><h1>오늘의 감사일기</h1>
-<div class="dream"><label for="dream">지금 품고 있는 꿈</label><textarea id="dream" rows="2" maxlength="80" placeholder="이미 이룬 것처럼 적어 보세요"></textarea><p>언제든 고쳐 쓸 수 있어요. 적으면 바로 저장돼요.</p></div>
+<div class="top"><div><p class="date" id="today"></p><h1>오늘의 감사일기</h1></div><button id="re" aria-label="새로고침"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7L20 8.6"/><path d="M20 3.6v5h-5"/></svg></button></div>
+<div class="dream"><video id="wv" src="img/wake.mp4" poster="img/wake.jpg" muted loop playsinline autoplay aria-hidden="true" tabindex="-1"></video><label for="dream">지금 품고 있는 꿈</label><textarea id="dream" rows="2" maxlength="80" placeholder="이미 이룬 것처럼 적어 보세요"></textarea><div class="db"><button id="ds">꿈 저장</button><button id="dr">다시 쓰기</button></div><p id="dm" aria-live="polite">언제든 고쳐 쓸 수 있어요.</p></div>
 <h2>오늘 감사한 세 가지</h2>
 <div class="row"><i>1</i><input class="ti" aria-label="첫 번째 감사" placeholder="예) 따뜻한 커피 한 잔" maxlength="60"></div>
 <div class="row"><i>2</i><input class="ti" aria-label="두 번째 감사" placeholder="예) 먼저 안부 물어준 친구" maxlength="60"></div>
 <div class="row"><i>3</i><input class="ti" aria-label="세 번째 감사" placeholder="예) 오늘도 잘 버틴 나" maxlength="60"></div>
 <button id="save">오늘의 감사 남기기</button><p id="msg" aria-live="polite">적은 글은 지금 쓰는 휴대폰에만 저장돼요.</p>
-<h2 id="cnt"></h2><div id="list"></div>
+<div class="tree"><b id="tn"></b><span id="tt"></span><div id="tree"></div></div>
+<div class="hd"><h2 id="cnt"></h2><span id="pos"></span></div><div id="list"></div>
 </main><script>
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),n=()=>{const d=new Date();return`${d.getFullYear()}. ${d.getMonth()+1}. ${d.getDate()}.`};
 let T=[];try{T=JSON.parse(localStorage.getItem("dream-thanks"))||[];$("dream").value=localStorage.getItem("dream-now")||""}catch(e){}
 const put=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}},keep=()=>put("dream-thanks",JSON.stringify(T)),msg=m=>$("msg").textContent=m;
-const draw=()=>{const k=new Set(T.map(x=>x.d)).size;$("cnt").textContent=k?`감사를 남긴 날 ${k}일`:"";$("list").innerHTML=T.map((x,i)=>`<div class="n"><b>${esc(x.d)}</b>${x.t.map(t=>`<p>${esc(t)}</p>`).join("")}<div><button class="s" data-s="${i}">나누기</button><button data-x="${i}">지우기</button></div></div>`).join("")};
+
+// 나무
+const rnd=k=>{let t=(k*2654435761)>>>0;return()=>{t=(t+0x6D2B79F5)>>>0;let r=Math.imul(t^t>>>15,1|t);r=r+Math.imul(r^r>>>7,61|r)^r;return((r^r>>>14)>>>0)/4294967296}};
+const ST=[[0,"작은 씨앗"],[1,"새싹"],[3,"어린 나무"],[10,"푸른 나무"],[30,"꽃 피는 나무"],[60,"열매 맺은 나무"]];
+let was=0;
+const tree=()=>{
+ const N=T.length,items=T.reduce((a,x)=>a+x.t.length,0),i=ST.filter(x=>N>=x[0]).length-1,nx=ST[i+1];
+ $("tn").textContent=ST[i][1];$("tt").textContent=N?nx?`감사 ${items}개로 자랐어요. ${nx[0]-N}번 더 쓰면 ${nx[1]}!`:`감사 ${items}개로 자랐어요`:"첫 감사를 쓰면 싹이 나요";
+ let o='<path d="M0 300Q200 262 400 300V340H0Z" fill="#a9c98a"/><ellipse cx="200" cy="287" rx="52" ry="11" fill="#8a6a45"/>';
+ const leaf=(x,y,r,a,c,n)=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a|0})"><path class="${n?"new":""}" d="M0 0Q${r*.7} ${-r*.8} 0 ${-r*1.9}Q${-r*.7} ${-r*.8} 0 0" fill="${c}"/></g>`,G=["#5f9e57","#7db465","#4c8a55","#97c475"];
+ if(!N)o+='<ellipse cx="200" cy="277" rx="9" ry="12" fill="#6b4a2c"/>';
+ else if(N<3){const h=N*30;o+=`<path d="M200 284Q${196} ${270-h/2} 200 ${262-h}" stroke="#5f9e57" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+  for(let k=0;k<Math.min(items+1,7);k++)o+=leaf(200,262-h+k*9,15,k?(k%2?-62:62):0,G[k%4],k>=was+1)}
+ else{const D=N<6?2:N<12?3:N<30?4:5,g=1-Math.exp(-N/14),L=34+38*g,w=7+15*g,tips=[],r=rnd(7);
+  const br=(x,y,a,l,t,d)=>{const X=x+Math.cos(a)*l,Y=y+Math.sin(a)*l;o+=`<path d="M${x.toFixed(1)} ${y.toFixed(1)}L${X.toFixed(1)} ${Y.toFixed(1)}" stroke="#7b5a3a" stroke-width="${t.toFixed(1)}" stroke-linecap="round"/>`;
+   const p=r(),q=r();if(d>=D-1)tips.push([X,Y]);if(d<D){br(X,Y,a-.38-p*.22,l*.8,t*.66,d+1);br(X,Y,a+.36+q*.24,l*.78,t*.64,d+1)}};
+  br(200,286,-Math.PI/2,L,w,0);
+  const m=Math.min(items,320),q=rnd(21);for(let k=0;k<m;k++){const z=tips[(k*7)%tips.length],e=q()*6.28,f=Math.sqrt(q())*(12+12*g);o+=leaf(z[0]+Math.cos(e)*f,z[1]+Math.sin(e)*f+6,12+q()*5,q()*360,G[k%4],k>=was)}
+  const f=rnd(33),dot=(c,h,R)=>{const z=tips[Math.floor(f()*tips.length)],x=z[0]+f()*24-12,y=z[1]+f()*24-12;return h?[0,1,2,3,4].map(k=>`<circle cx="${(x+Math.cos(k*1.257)*5).toFixed(1)}" cy="${(y+Math.sin(k*1.257)*5).toFixed(1)}" r="4" fill="${c}"/>`).join("")+`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="#f7d774"/>`:`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${R}" fill="${c}"/>`};
+  if(N>=30)for(let k=0;k<Math.min(8+(N-30)/2,34);k++)o+=dot("#f6b3c4",1);
+  if(N>=60)for(let k=0;k<Math.min(6+(N-60)/4,24);k++)o+=dot("#e8893a",0,7)}
+ $("tree").innerHTML=`<svg viewBox="0 0 400 320" role="img" aria-label="${ST[i][1]}">${o}</svg>`;was=items};
+// 카드
+const PH=[["wake",0],["sunset",1],["palm",1],["glass",1]],IM={};
+const photo=n=>IM[n]||(IM[n]=new Promise(r=>{const i=new Image;i.onload=()=>r(i);i.onerror=()=>{delete IM[n];r(null)};i.src="img/"+n+".jpg"}));
+const paint=async(c,x0,W)=>{
+ const H=Math.round(W*16/9),k=W/1080,x=c.getContext("2d"),S=(T.length-1-T.indexOf(x0))%PH.length,[name,dark]=PH[S],wide=name==="sunset";
+ const pen='"Nanum Pen Script","Noto Sans KR",sans-serif',sans='"Noto Sans KR",sans-serif';
+ const im=await photo(name);
+ try{await Promise.race([Promise.all([document.fonts.load("90px "+pen,x0.t.join("")),document.fonts.load("700 34px "+sans,"오늘의 감사")]),new Promise(r=>setTimeout(r,2500))])}catch(e){}
+ c.width=W;c.height=H;x.scale(k,k);x.fillStyle=dark?"#1B3A5C":"#a9cde4";x.fillRect(0,0,1080,1920);
+ if(wide){const h=im?1080*im.height/im.width:608,t=1920-h,g=x.createLinearGradient(0,0,0,t);g.addColorStop(0,"#23384f");g.addColorStop(.5,"#5c5a5c");g.addColorStop(1,"#a9763f");x.fillStyle=g;x.fillRect(0,0,1080,1920);
+  if(im){x.drawImage(im,0,t,1080,h);const f=x.createLinearGradient(0,t,0,t+90);f.addColorStop(0,"#a9763f");f.addColorStop(1,"rgba(169,118,63,0)");x.fillStyle=f;x.fillRect(0,t-1,1080,91)}}
+ else if(im)x.drawImage(im,0,0,1080,1920);
+ const g=x.createLinearGradient(0,0,0,wide?1000:920);if(dark){g.addColorStop(0,"rgba(14,30,48,.72)");g.addColorStop(.7,"rgba(14,30,48,.5)");g.addColorStop(1,"rgba(14,30,48,0)")}else{g.addColorStop(0,"rgba(240,248,253,.5)");g.addColorStop(.7,"rgba(240,248,253,.45)");g.addColorStop(1,"rgba(240,248,253,0)")}
+ x.fillStyle=g;x.fillRect(0,0,1080,wide?1000:920);
+ x.textBaseline="alphabetic";x.fillStyle=dark?"#f7d68c":"#5f430a";x.font="700 40px "+sans;x.fillText("오늘의 감사",90,140);x.font="500 34px "+sans;x.fillText(x0.d,90,194);
+ const top=250,area=wide?900:480;let z=100,R;const wrap=()=>{x.font=z+"px "+pen;R=[];x0.t.forEach(t=>{let l="",a=1;const push=v=>{R.push([v,a]);a=0};t.split(" ").forEach(w=>{const v=l?l+" "+w:w;if(l&&x.measureText(v).width>900){push(l);l=w}else l=v;while(x.measureText(l).width>900){let n=l.length;while(x.measureText(l.slice(0,n)).width>900)n--;push(l.slice(0,n));l=l.slice(n)}});push(l)})};
+ const tall=()=>R.reduce((a,q,i)=>a+z*1.08+(q[1]&&i?z*.32:0),0);wrap();while(tall()>area&&z>46){z-=3;wrap()}
+ x.fillStyle=dark?"#fff":"#12304f";let y=top+z*.85+(wide?(area-tall())/2:0);R.forEach((q,i)=>{if(q[1]&&i)y+=z*.32;x.fillText(q[0],90,y);y+=z*1.08})};
+let io=null;
+const pos=()=>{const l=$("list"),a=[...l.children];if(!a.length){$("pos").textContent="";return}const m=l.scrollLeft+l.clientWidth/2;let b=0,d=1e9;a.forEach((e,i)=>{const q=Math.abs(e.offsetLeft-l.offsetLeft+e.offsetWidth/2-m);if(q<d){d=q;b=i}});$("pos").textContent=`${b+1} / ${a.length}`};
+const draw=()=>{const k=new Set(T.map(x=>x.d)).size;$("cnt").textContent=k?`감사를 남긴 날 ${k}일`:"";
+ $("list").innerHTML=T.map((x,i)=>`<div class="n"><canvas data-i="${i}" role="img" aria-label="${esc(x.d+" "+x.t.join(", "))}"></canvas><div><button class="s" data-p="${i}">이미지 저장</button><button class="s" data-s="${i}">글 나누기</button><button data-x="${i}">지우기</button></div></div>`).join("");
+ if(io)io.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>{const c=e.target;if(e.isIntersecting){if(!c.dataset.on){c.dataset.on=1;paint(c,T[+c.dataset.i],640)}}else if(c.dataset.on){delete c.dataset.on;c.width=c.height=0}}),{rootMargin:"300px 700px"});
+ document.querySelectorAll("#list canvas").forEach(c=>io.observe(c));tree();pos()};
+$("list").onscroll=pos;
 $("today").textContent=n();draw();
-$("dream").oninput=e=>{if(!put("dream-now",e.target.value))msg("저장이 막힌 화면이에요. 사파리나 크롬에서 열어 주세요.")};
+if(matchMedia("(prefers-reduced-motion:reduce)").matches){$("wv").autoplay=false;$("wv").pause()}
+const dm=m=>$("dm").textContent=m,bad="저장이 막힌 화면이에요. 사파리나 크롬에서 열어 주세요.";
+$("dream").oninput=e=>dm(put("dream-now",e.target.value)?"언제든 고쳐 쓸 수 있어요.":bad);
+$("ds").onclick=()=>{const v=$("dream").value.trim();if(!v){dm("꿈을 한 줄 적어 주세요.");$("dream").focus();return}dm(put("dream-now",v)?"✓ 꿈을 저장했어요.":bad)};
+$("dr").onclick=()=>{if($("dream").value.trim()&&!confirm("지금 적힌 꿈을 지우고 새로 쓸까요?"))return;$("dream").value="";put("dream-now","");dm("새로운 꿈을 적어 보세요.");$("dream").focus()};
+$("re").onclick=()=>{if([...document.querySelectorAll(".ti")].some(x=>x.value.trim())&&!confirm("아직 남기지 않은 감사 글은 지워져요. 새로고침할까요?"))return;const u=new URL(location.href);u.searchParams.set("v",Date.now());location.replace(u)};
 $("save").onclick=()=>{const f=[...document.querySelectorAll(".ti")],t=f.map(x=>x.value.trim()).filter(Boolean);if(!t.length){msg("한 가지만 적어도 괜찮아요.");f[0].focus();return}
-T.unshift({d:n(),t});f.forEach(x=>x.value="");draw();msg(keep()?"오늘의 감사를 남겼어요.":"저장이 막힌 화면이에요. 사파리나 크롬에서 열어 주세요.")};
+T.unshift({d:n(),t});f.forEach(x=>x.value="");$("list").scrollLeft=0;draw();document.activeElement.blur();document.querySelector(".tree").scrollIntoView({behavior:"smooth",block:"center"});msg(keep()?"오늘의 감사를 남겼어요.":"저장이 막힌 화면이에요. 사파리나 크롬에서 열어 주세요.")};
 $("list").onclick=async e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.x){if(confirm("이 기록을 지울까요?")){T.splice(+b.dataset.x,1);keep();draw()}return}
+if(b.dataset.p){const c=document.createElement("canvas");await paint(c,T[+b.dataset.p],1080);const u=await new Promise(r=>c.toBlob(r,"image/jpeg",.92)),f=new File([u],"thanks-card.jpg",{type:"image/jpeg"});
+if(matchMedia("(pointer:coarse)").matches&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==="AbortError")return}}
+const a=document.createElement("a"),o=URL.createObjectURL(f);a.href=o;a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(o),9000);return}
 const x=T[+b.dataset.s],t=`${x.d} 오늘의 감사\n`+x.t.map((v,i)=>`${i+1}. ${v}`).join("\n");
 if(navigator.share){try{await navigator.share({text:t});return}catch(e){if(e.name==="AbortError")return}}
 try{await navigator.clipboard.writeText(t);msg("복사했어요. 단톡방에 붙여 넣어 주세요.")}catch(e){msg("나누기가 막힌 화면이에요. 캡처해서 나눠 주세요.")}};
